@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://q5kkrgxgujac"]
+
+[ext_resource type="Script" uid="uid://vbslmaaawacq" path="res://scripts/DefeatUI.gd" id="1_qcfuh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dcatt"]
+bg_color = Color(0.6, 0.8745098, 0.84705883, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myn3e"]
+bg_color = Color(0.6, 0.6, 0.9098039, 0.6)
+
+[node name="Control" type="Control" unique_id=886738199]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qcfuh")
+
+[node name="Panel" type="Panel" parent="." unique_id=517077078]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1192648869]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1386658650]
+custom_minimum_size = Vector2(50, 69.955)
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="YouLost" type="Label" parent="CenterContainer/VBoxContainer" unique_id=20867722]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "   You Lost"
+
+[node name="restart" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1335648737]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14901961, 0.33333334, 0.8745098, 1)
+theme_override_colors/font_focus_color = Color(0.14901961, 0.15686275, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.14901961, 0.15686275, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.14901961, 0.15686275, 0.8745098, 1)
+theme_override_font_sizes/font_size = 90
+theme_override_styles/normal = SubResource("StyleBoxFlat_dcatt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_myn3e")
+text = "Restart"
+
+[node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2061718846]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47058824, 0.83137256, 0.08235294, 1)
+theme_override_colors/font_focus_color = Color(0.33223996, 0.5939387, 0.06179305, 1)
+theme_override_colors/font_hover_color = Color(0.33333334, 0.5921569, 0.0627451, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.33333334, 0.5921569, 0.0627451, 1)
+theme_override_font_sizes/font_size = 90
+theme_override_styles/normal = SubResource("StyleBoxFlat_dcatt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_myn3e")
+text = "Main Menu"
+
+[node name="Label" type="Label" parent="." unique_id=1737879831]
+visible = false
+layout_mode = 0
+offset_left = 768.0
+offset_top = 748.0
+offset_right = 1453.0
+offset_bottom = 876.0
+theme_override_font_sizes/font_size = 27
+text = "na razie nie ma main menu :("
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

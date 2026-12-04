@@ -17,9 +17,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	mouse_position = get_global_mouse_position()
 	screen_size = get_viewport_rect().size
-	
+
 	_delta = delta
-	print(global_position)
 	mouse_position.x = clamp(mouse_position.x,0, screen_size.x)
 	mouse_position.y = clamp(mouse_position.y,0, screen_size.y)
 	
@@ -40,3 +39,12 @@ func movePlayer():
 
 		move_and_slide()
 		await get_tree().create_timer(0.01).timeout
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if(area.is_in_group("Destructable")):
+		area.queue_free()
+	elif(area.is_in_group("Enemy")):
+		get_parent().onDefeat()
+
+	pass # Replace with function body.

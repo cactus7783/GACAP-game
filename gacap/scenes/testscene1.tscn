@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://dwdr4k74hgluh"]
 
+[ext_resource type="Script" uid="uid://df8xulpn7mc1c" path="res://scripts/LevelMeneger.gd" id="1_d3n3q"]
 [ext_resource type="PackedScene" uid="uid://d1twkfy7n1x4q" path="res://scenes/Player.tscn" id="1_mqdpw"]
+[ext_resource type="PackedScene" uid="uid://hahfc4wipclq" path="res://scenes/Enemy.tscn" id="2_77ief"]
+[ext_resource type="PackedScene" uid="uid://q5kkrgxgujac" path="res://scenes/DefeatUI.tscn" id="3_dmecd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcatt"]
 size = Vector2(40, 40)
 
 [node name="Node2D" type="Node2D" unique_id=928580534]
+script = ExtResource("1_d3n3q")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=810561139]
 position = Vector2(174, 278)
@@ -19,5 +23,16 @@ shape = SubResource("RectangleShape2D_dcatt")
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Node2D" parent="." unique_id=605926337 instance=ExtResource("2_77ief")]
+position = Vector2(1616, 135)
+
+[node name="Node2D2" parent="." unique_id=1895022121 instance=ExtResource("2_77ief")]
+position = Vector2(1299, 460)
+
+[node name="Node2D3" parent="." unique_id=1583569239 instance=ExtResource("2_77ief")]
+position = Vector2(841, 824)
+
 [node name="CharacterBody2D" parent="." unique_id=946250096 instance=ExtResource("1_mqdpw")]
 position = Vector2(262, 100)
+
+[node name="DefeatUI" parent="." unique_id=886738199 instance=ExtResource("3_dmecd")]

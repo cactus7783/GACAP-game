@@ -21,3 +21,5 @@ shape = SubResource("RectangleShape2D_dcatt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D/Area2D" unique_id=125925645]
 shape = SubResource("RectangleShape2D_dcatt")
+
+[connection signal="area_entered" from="CollisionShape2D/Area2D" to="." method="_on_area_2d_area_entered"]
