@@ -44,6 +44,9 @@ func movePlayer():
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if(area.is_in_group("Destructable")):
 		area.queue_free()
+		area.get_parent().get_parent().generateNewEnemy()
+		get_parent().enemySpeed += get_parent().accelerationValue
+		get_parent().score += 1
 	elif(area.is_in_group("Enemy")):
 		get_parent().onDefeat()
 

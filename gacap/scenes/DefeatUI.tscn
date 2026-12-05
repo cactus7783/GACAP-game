@@ -39,7 +39,7 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
-text = "   You Lost"
+text = " You Defeat"
 
 [node name="restart" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1335648737]
 layout_mode = 2

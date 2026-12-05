@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://hahfc4wipclq"]
 
+[ext_resource type="Script" uid="uid://c5uof17rriag0" path="res://scripts/Enemy.gd" id="1_3gvst"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcatt"]
 size = Vector2(6, 20)
 
-[node name="Node2D" type="Node2D" unique_id=605926337]
+[node name="Enemy" type="Node2D" unique_id=605926337]
+script = ExtResource("1_3gvst")
 
 [node name="up" type="Area2D" parent="." unique_id=1925158363 groups=["Enemy"]]
 position = Vector2(0, -650)

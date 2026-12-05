@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://1xu2pdisl17n"]
+
+[ext_resource type="Script" uid="uid://dra8wtr3j1vn3" path="res://scripts/EnemyGenerator.gd" id="1_dphs1"]
+[ext_resource type="PackedScene" uid="uid://hahfc4wipclq" path="res://scenes/Enemy.tscn" id="2_846q0"]
+
+[node name="generator" type="Node2D" unique_id=1028883108]
+script = ExtResource("1_dphs1")
+enemyScene = ExtResource("2_846q0")
+
+[node name="EnemySpawnTimer" type="Timer" parent="." unique_id=1661297000]
+one_shot = true
+
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

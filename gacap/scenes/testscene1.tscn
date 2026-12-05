@@ -2,37 +2,27 @@
 
 [ext_resource type="Script" uid="uid://df8xulpn7mc1c" path="res://scripts/LevelMeneger.gd" id="1_d3n3q"]
 [ext_resource type="PackedScene" uid="uid://d1twkfy7n1x4q" path="res://scenes/Player.tscn" id="1_mqdpw"]
-[ext_resource type="PackedScene" uid="uid://hahfc4wipclq" path="res://scenes/Enemy.tscn" id="2_77ief"]
 [ext_resource type="PackedScene" uid="uid://q5kkrgxgujac" path="res://scenes/DefeatUI.tscn" id="3_dmecd"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcatt"]
-size = Vector2(40, 40)
+[ext_resource type="PackedScene" uid="uid://1xu2pdisl17n" path="res://scenes/EnemyGenerator.tscn" id="4_1xocr"]
+[ext_resource type="FontFile" uid="uid://0bboffwt13kj" path="res://fonts/ka1.ttf" id="5_1xocr"]
 
 [node name="Node2D" type="Node2D" unique_id=928580534]
 script = ExtResource("1_d3n3q")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=810561139]
-position = Vector2(174, 278)
-scale = Vector2(5.8945556, 1.1645774)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=479028108]
-position = Vector2(20, 20)
-shape = SubResource("RectangleShape2D_dcatt")
-
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1828963730]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Node2D" parent="." unique_id=605926337 instance=ExtResource("2_77ief")]
-position = Vector2(1616, 135)
-
-[node name="Node2D2" parent="." unique_id=1895022121 instance=ExtResource("2_77ief")]
-position = Vector2(1299, 460)
-
-[node name="Node2D3" parent="." unique_id=1583569239 instance=ExtResource("2_77ief")]
-position = Vector2(841, 824)
+[node name="generator" parent="." unique_id=1028883108 instance=ExtResource("4_1xocr")]
 
 [node name="CharacterBody2D" parent="." unique_id=946250096 instance=ExtResource("1_mqdpw")]
-position = Vector2(262, 100)
+position = Vector2(1041, 418)
 
 [node name="DefeatUI" parent="." unique_id=886738199 instance=ExtResource("3_dmecd")]
+visible = false
+
+[node name="Container" type="CenterContainer" parent="." unique_id=1724239474]
+offset_right = 1920.0
+offset_bottom = 90.0
+
+[node name="score" type="Label" parent="Container" unique_id=535130369]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1xocr")
+theme_override_font_sizes/font_size = 80
+text = "2137"
