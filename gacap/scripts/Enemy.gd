@@ -1,5 +1,10 @@
 extends Node2D
 
+@onready var bottom: Area2D = $"bottom"
+
+@onready var boom: CPUParticles2D = $"boom"
+
+var particleStarted:bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,4 +17,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 
 	global_position.x -= get_parent().enemySpeed * delta
+
+	if(bottom == null && !particleStarted):
+		boom.emitting = true
+		particleStarted = true
+
 	pass
