@@ -36,12 +36,14 @@ offset_left = -35.0
 offset_top = -35.0
 offset_right = 35.0
 offset_bottom = 35.0
+color = Color(0.47843137, 0.5372549, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=507484809]
 visible = false
 shape = SubResource("RectangleShape2D_dcatt")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1999239324]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=125925645]
 shape = SubResource("RectangleShape2D_dcatt")

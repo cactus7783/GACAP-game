@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GACAP"
-run/main_scene="uid://dwdr4k74hgluh"
+run/main_scene="uid://bg5n20qr3csnr"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -63,15 +63,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_dcatt")
 theme_override_styles/hover = SubResource("StyleBoxFlat_myn3e")
 text = "Main Menu"
 
-[node name="Label" type="Label" parent="." unique_id=1737879831]
-visible = false
-layout_mode = 0
-offset_left = 768.0
-offset_top = 748.0
-offset_right = 1453.0
-offset_bottom = 876.0
-theme_override_font_sizes/font_size = 27
-text = "na razie nie ma main menu :("
-
 [connection signal="pressed" from="CenterContainer/VBoxContainer/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
