@@ -22,4 +22,8 @@ func _process(delta: float) -> void:
 		boom.emitting = true
 		particleStarted = true
 
-	pass
+	if(global_position.x < 0):
+		queue_free()
+		print("usunięto przeszkode")
+
+
