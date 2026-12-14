@@ -8,6 +8,7 @@ var particleStarted:bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	boom.amount = Global.deafultEnemyParticles * Global.particlesmultiply
 	pass # Replace with function body.
 
 #e
@@ -19,7 +20,8 @@ func _process(delta: float) -> void:
 	global_position.x -= get_parent().enemySpeed * delta
 
 	if(bottom == null && !particleStarted):
-		boom.emitting = true
+		if( not Global.particlesmultiply == 0):
+			boom.emitting = true
 		particleStarted = true
 
 	if(global_position.x < 0):

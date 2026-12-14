@@ -11,7 +11,10 @@ var tween: Tween
 
 var _delta: float
 
+@onready var particles: CPUParticles2D = $"prticleEffect"
+
 func _ready() -> void:
+	particles.amount = Global.deafultPlayerParticles * Global.particlesmultiply
 	movePlayer()
 
 func _process(delta: float) -> void:
@@ -21,7 +24,10 @@ func _process(delta: float) -> void:
 	_delta = delta
 	mouse_position.x = clamp(mouse_position.x,0, screen_size.x)
 	mouse_position.y = clamp(mouse_position.y,0, screen_size.y)
-	
+	if(Global.particlesmultiply == 0):
+		particles.emitting = false
+	else :
+		particles.emitting = true
 
 
 func _physics_process(delta: float) -> void:
